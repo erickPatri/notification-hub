@@ -1,0 +1,35 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+/*
+ * 🐘 [PATRÓN ENTERPRISE: ORM DECLARATIVO CON PRISMA] 🐘
+ * A diferencia de Hibernate (Java) donde la estructura de la base de datos 
+ * se infiere a partir de clases dispersas (@Entity), Prisma utiliza un esquema 
+ * centralizado (schema.prisma) como la "única fuente de verdad". 
+ * Al ejecutar 'db push', Prisma actúa como motor de infraestructura creando 
+ * las tablas en PostgreSQL, y simultáneamente autogenera el código TypeScript 
+ * (Prisma Client) para garantizarnos un tipado estricto y autocompletado 
+ * exacto de nuestras tablas en el IDE.
+ */
+
+generator client {
+  provider = "prisma-client-js"
+  engineType = "library"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Envio{
+  id Int @id @default(autoincrement())
+  trackingId String @unique // no pueden haber dos envíos con el mismo trackingId
+  origen String
+  destino String
+  peso Float
+  entregado Boolean @default(false)
+
+  createdAt DateTime @default(now())
+}
